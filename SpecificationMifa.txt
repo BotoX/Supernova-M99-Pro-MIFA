@@ -1,0 +1,52 @@
+CAN Doku MIFA
+--------------
+
+Bitrate: 250 kBit
+
+CAN-ID Frontlight:      0x501
+CAN-ID Brakelight:      0x503
+CAN-ID Status:          0x500
+CAN-ID BrakeStatus:     0x502
+CAN-ID BatteryStatus:   0x400
+CAN-ID BatteryCapacity: 0x402
+CAN-ID Speed:           0x201
+
+===================
+Brake: 8 Bit
+------
+Data[0] == 1: BrakeLight on, else BrakeLight off
+
+BrakeStatus: 8 Bit
+------
+Data[0] == 1: BrakeLight on, else BrakeLight off
+
+FrontLight: 8 Bit
+-----------
+Data[0]: Bit 0: HB
+         Bit 1: LB Overwrite (LB instead of DRL @daylight)
+         Bit 2: Speed Dependant Light
+    
+
+Status: 8 Bit
+------
+Data[0]: Light Level, 0: DRL, 1..4: LB Level
+Data[1]: Bit 0: HB
+         Bit 1: LB Overwrite (LB instead of DRL @daylight)
+         Bit 2: Speed Dependant Light
+Data[2]: Bright in percent
+
+
+BatteryStatus: 16 Bit
+-----------
+Bit0: 1 Light On
+Bit0: 0 Light Off
+
+BatteryCapacity: 32 bit
+-----------
+Value below 10: Light reduced (Level 0)
+      else Level 3
+
+
+Speed: 16 Bit
+--------
+Speed in km/h x 100
